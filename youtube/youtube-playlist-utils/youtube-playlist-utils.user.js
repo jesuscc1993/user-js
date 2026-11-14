@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name           YouTube - Playlist Utils
 // @description    Adds a length calculation to playlists.
-// @version        2026.10.26.10.49
+// @version        2026.11.14.11.29
 // @author         MetalTxus
 // @namespace      https://github.com/jesuscc1993
 
@@ -103,14 +103,23 @@
       : hiddenDropdownsStyle.remove();
   };
 
-  const scrollToBottomAndBack = () => {
+  const scrollToBottomAndBack = async () => {
     const app = document.querySelector(
       'ytd-app:has(ytd-browse:not([hidden]) .ytd-playlist-video-list-renderer)',
     );
-    if (app) {
+
+    if (!app) return;
+    while (
+      document.querySelector(
+        'ytd-app:has(ytd-browse:not([hidden]) .ytd-playlist-video-list-renderer ytd-continuation-item-renderer), tp-yt-paper-spinner:not([aria-hidden="true"])',
+      )
+    ) {
       window.scrollTo(0, app.scrollHeight);
-      setTimeout(() => window.scrollTo(0, 0), INTERACTION_INTERVAL);
+
+      await new Promise((resolve) => setTimeout(resolve, INTERACTION_INTERVAL));
     }
+
+    window.scrollTo(0, 0);
   };
 
   const queryDropdownSaveToWatchLaterItem = () => {
@@ -133,7 +142,7 @@
     );
   };
 
-  const processVideoMatches = (
+  const processVideoMatches = async (
     queryMatch,
     queryDropdownItem,
     processMatch,
@@ -141,9 +150,9 @@
   ) => {
     console.log(`Started ${action}...`);
 
-    scrollToBottomAndBack();
     clearInterval(intervalId);
     setDropdownsHidden(true);
+    await scrollToBottomAndBack();
 
     intervalId = setInterval(() => {
       try {
@@ -344,12 +353,12 @@
     });
   };
 
-  const deleteUnavailable = () => {
+  const deleteUnavailable = async () => {
     const action = 'deleting unavailable videos';
 
-    scrollToBottomAndBack();
     clearInterval(intervalId);
     setDropdownsHidden(true);
+    await scrollToBottomAndBack();
 
     intervalId = setInterval(() => {
       try {
