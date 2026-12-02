@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name           YouTube - Playlist Utils
 // @description    Adds a length calculation to playlists.
-// @version        2026.11.14.11.29
+// @version        2026.12.02.19.52
 // @author         MetalTxus
 // @namespace      https://github.com/jesuscc1993
 
@@ -107,19 +107,22 @@
     const app = document.querySelector(
       'ytd-app:has(ytd-browse:not([hidden]) .ytd-playlist-video-list-renderer)',
     );
-
     if (!app) return;
+
+    let scrolled = false;
+
     while (
       document.querySelector(
         'ytd-app:has(ytd-browse:not([hidden]) .ytd-playlist-video-list-renderer ytd-continuation-item-renderer), tp-yt-paper-spinner:not([aria-hidden="true"])',
       )
     ) {
+      scrolled = true;
       window.scrollTo(0, app.scrollHeight);
 
       await new Promise((resolve) => setTimeout(resolve, INTERACTION_INTERVAL));
     }
 
-    window.scrollTo(0, 0);
+    if (scrolled) window.scrollTo(0, 0);
   };
 
   const queryDropdownSaveToWatchLaterItem = () => {
