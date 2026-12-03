@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name           YouTube - Playlist Utils
 // @description    Adds a length calculation to playlists.
-// @version        2026.12.02.19.52
+// @version        2026.12.03.17.23
 // @author         MetalTxus
 // @namespace      https://github.com/jesuscc1993
 
@@ -273,7 +273,11 @@
   };
 
   const normalizeBlacklistTerm = (text) =>
-    String(text).trim().normalize('NFKC').toLowerCase();
+    String(text)
+      .trim()
+      .normalize('NFKC')
+      .replace(/^['"]+|["']+$/g, '')
+      .toLowerCase();
 
   const getBlacklist = () => GM_getValue('blacklist', []);
 
@@ -461,15 +465,16 @@
 
     unsafeWindow.calculateExtraPlaylistStats = calculateExtraPlaylistStats;
     unsafeWindow.deleteAll = deleteAll;
-    unsafeWindow.deleteByText = deleteByText;
     unsafeWindow.deleteBlacklisted = deleteBlacklisted;
-    unsafeWindow.removeFromBlacklist = removeFromBlacklist;
-    unsafeWindow.saveToBlacklist = saveToBlacklist;
+    unsafeWindow.deleteByText = deleteByText;
     unsafeWindow.deleteDuplicates = deleteDuplicates;
     unsafeWindow.deleteUnavailable = deleteUnavailable;
     unsafeWindow.deleteWatched = deleteWatched;
+    unsafeWindow.getBlacklist = getBlacklist;
+    unsafeWindow.removeFromBlacklist = removeFromBlacklist;
     unsafeWindow.saveGridToWatchLater = saveGridToWatchLater;
     unsafeWindow.savePlaylistToWatchLater = savePlaylistToWatchLater;
+    unsafeWindow.saveToBlacklist = saveToBlacklist;
     unsafeWindow.saveToWatchLaterByText = saveToWatchLaterByText;
 
     GM_registerMenuCommand(
