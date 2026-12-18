@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name           nyaa.si - Batch Download
 // @description    Allows batch download of all displayed results in one single click.
-// @version        2026.07.30.16.41
+// @version        2026.12.18.18.12
 // @author         MetalTxus
 // @namespace      https://github.com/jesuscc1993
 
 // @grant          GM_xmlhttpRequest
 
-// @icon           https://avatars3.githubusercontent.com/u/28658394?s=44
+// @icon           https://i.imgur.com/pCACtmi.png
 // @match          https://nyaa.si/*
 // @require        https://code.jquery.com/jquery-3.2.1.min.js
 // ==/UserScript==
@@ -103,14 +103,17 @@
     setButtonText();
   };
 
-  const initialize = () => {
-    appendBatchDownloadButton();
+  const hookToTableChanges = () => {
+    const tbody = document.querySelector('tbody');
+    if (tbody) {
+      new MutationObserver(onMutation).observe(tbody, { childList: true });
+    }
+  };
 
+  const initialize = () => {
     window.onload = () => {
-      new MutationObserver(onMutation).observe(
-        document.querySelector('tbody'),
-        { childList: true },
-      );
+      appendBatchDownloadButton();
+      hookToTableChanges();
     };
   };
 
